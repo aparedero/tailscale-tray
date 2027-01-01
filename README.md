@@ -10,7 +10,10 @@ Tailscale tray icon for Linux.
 - Connect, disconnect and choose an exit node.
 - List the online machines, with this one marked, plus the tailnet name and MagicDNS domain.
 - Get a desktop notification when a machine goes online or offline.
+- Ping all online machines and show each latency in milliseconds.
 - Open the Tailscale admin console.
+- Confirm each copy with a short tooltip.
+- Show or hide each menu element from **Settings**.
 
 | Click on | Result |
 |----------|--------|
@@ -18,7 +21,9 @@ Tailscale tray icon for Linux.
 | **DNS** | Copies its full MagicDNS name |
 | **SSH** | Opens a terminal with `ssh` to it, using your local user name unless `~/.ssh/config` says otherwise |
 | The tailnet line | Copies the MagicDNS domain |
+| **Ping all** | Shows the latency to each machine; `relay` means the reply came through a relay, not a direct path |
 | **Refresh** | Updates the list without closing the menu |
+| **Settings** | Chooses what the menu shows and whether to notify; saved in `~/.config/tailscale-tray/settings.json` |
 
 It uses 20 to 26 MB of RAM (PSS), mostly GTK, and under 1% of one core (measured on one machine).
 
@@ -69,6 +74,7 @@ A Linux exit node also needs [IP forwarding enabled](https://tailscale.com/kb/11
 ```bash
 pkill -f tailscale-tray.py
 rm ~/.local/bin/tailscale-tray.py ~/.config/autostart/tailscale-tray.desktop
+rm -rf ~/.config/tailscale-tray
 ```
 
 To restore the official icon:
